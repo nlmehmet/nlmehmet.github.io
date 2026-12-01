@@ -3,6 +3,9 @@ on:
   push:
     branches: [main]
     paths: ['index.html','.github/workflows/live-acceptance.yml']
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/live-acceptance.yml']
   workflow_dispatch:
 permissions:
   contents: read
