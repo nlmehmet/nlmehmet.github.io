@@ -1,0 +1,46 @@
+name: Live portfolio acceptance
+on:
+  push:
+    branches: [main]
+    paths: ['index.html','.github/workflows/live-acceptance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Install browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-check" --no-save --ignore-scripts playwright@1.56.1
+          "$RUNNER_TEMP/portfolio-check/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify deployed public site and every actual project image
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/portfolio-check/node_modules"
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch();
+            try {
+              for(const width of [320,375,768,1440]){
+                const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',serviceWorkers:'block'});
+                await page.route('**/*',route=>{
+                  const u=new URL(route.request().url());
+                  return u.protocol==='https:' && (u.hostname==='nlmehmet.github.io'||(u.hostname==='raw.githubusercontent.com'&&u.pathname.startsWith('/nlmehmet/'))) ? route.continue():route.abort();
+                });
+                const response=await page.goto('https://nlmehmet.github.io/',{waitUntil:'load'});
+                assert.equal(response.status(),200);
+                await page.locator('article.project').last().scrollIntoViewIfNeeded();
+                await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))});
+                const state=await page.evaluate(()=>({cards:document.querySelectorAll('article.project').length,overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.images].map(i=>({alt:i.alt,width:i.naturalWidth})),anchors:[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.getAttribute('href').slice(1))),cnn:document.body.innerText.includes('81.45%')}));
+                assert.equal(state.cards,6);assert(!state.overflow);assert(state.anchors);assert(state.cnn);assert.equal(state.images.length,6);assert(state.images.every(i=>i.width>0&&i.alt));
+                await page.keyboard.press('Tab');
+                assert(await page.evaluate(()=>document.activeElement?.tagName==='A'));
+                console.log('LIVE_PORTFOLIO_PASS',width,JSON.stringify(state));
+                await page.close();
+              }
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
