@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280">
+<rect width="540" height="280" fill="#112637"/>
+<g font-family="monospace" font-size="16" fill="#ebf4ff">
+<text x="30" y="40">AEROLAB   /   SAMPLE TIMING</text>
+<text x="30" y="103">POSE</text><text x="30" y="167">PRESSURE</text>
+<path d="M150 98H510M150 162H510" stroke="#7698af"/>
+<path d="M150 98H511M150 162H290M390 162H511" stroke="#67dbd1" stroke-width="12" stroke-dasharray="12 46"/>
+<circle cx="330" cy="162" r="9" stroke="#ff8050" fill="none"/>
+<path d="M272 184V200H388V184" fill="none" stroke="#ff8050"/>
+<text x="283" y="225" fill="#ff956c">80 ms gap</text>
+<text x="30" y="259" font-size="13">Replay detail · one pressure sample removed</text></g></svg>

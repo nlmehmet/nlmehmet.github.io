@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 280">
+<rect width="540" height="280" fill="#112637"/>
+<g font-family="monospace" font-size="16" fill="#ebf4ff">
+<text x="30" y="40">CIFAR-10  /  TEST ACCURACY</text>
+<path d="M124 64V222H484M304 64V222M484 64V222" stroke="#587283" fill="none"/>
+<text x="30" y="94">Seed 42</text><text x="30" y="144">Seed 43</text><text x="30" y="194">Seed 44</text>
+<g fill="#ff9369"><circle cx="343.6" cy="88" r="7"/><circle cx="250" cy="138" r="7"/><circle cx="264.4" cy="188" r="7"/></g>
+<text x="360" y="94">81.61%</text><text x="266" y="144">81.35%</text><text x="280" y="194">81.39%</text>
+<text x="110" y="249">81%</text><text x="282" y="249">81.5%</text><text x="469" y="249">82%</text></g></svg>
