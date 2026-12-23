@@ -25,6 +25,6 @@ p{color:#415463;margin:5px 0 20px}article nav{margin-top:auto;gap:14px}
 img{width:100%;aspect-ratio:1.93;object-fit:contain;background:white}
 img[src$="svg"]{background:#112637}
 code{overflow-wrap:anywhere}
-@media(min-width:760px){article:only-child,#projects article:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}article:only-child img,#projects article:first-child img{height:100%}}
+@media(min-width:760px){article:only-child,#robotics article:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}article:only-child img,#robotics article:first-child img{height:100%}}
 @media(max-width:759px){.grid{grid-template-columns:1fr}.intro{padding:32px 0 0}nav{gap:14px}header{gap:14px}article img[src$="arm.svg"]{aspect-ratio:1.5}}
 .skip{position:absolute;left:-200vw}.skip:focus{left:1rem;top:1rem;background:white;padding:1rem}

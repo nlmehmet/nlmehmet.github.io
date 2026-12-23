@@ -1,38 +1,45 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mehmet Onal | Robotics and AI portfolio</title>
-<meta name="description" content="Mehmet Onal’s ROS 2 robotics, feedback control and machine learning projects at Bursa Uludağ University.">
+<title>Mehmet Onal | Robotics, applied AI and software testing</title>
+<meta name="description" content="Mehmet Onal’s software testing, ROS 2 robotics and machine learning projects at Bursa Uludağ University.">
 <link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#projects">Skip to projects</a><header><a href="#top" class="brand"><b>MO</b> Mehmet Onal</a><nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="https://github.com/nlmehmet">GitHub ↗</a><a href="Mehmet-Onal-CV.pdf">CV ↓</a></nav></header>
-<main id="top"><section class="intro"><div><small>Robotics &amp; Artificial Intelligence</small>
+<body><a class="skip" href="#projects">Skip to projects</a><header><a href="#top" class="brand"><b>MO</b> Mehmet Onal</a><nav><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="https://github.com/nlmehmet">GitHub</a><a href="Mehmet-Onal-CV.pdf">CV ↓</a></nav></header>
+<main id="top"><section class="intro"><div><small>Robotics &amp; AI · Software testing</small>
 <h1>Mehmet Onal<span>.</span></h1>
-<p>I build robots in simulation and use sensor data to test how they move. I study Robotics and Artificial Intelligence at Bursa Uludağ University in Türkiye and expect to graduate in 2027.</p>
+<p>I study Robotics and Artificial Intelligence at Bursa Uludağ University in Türkiye. I use repeatable tests to find missing posts in a feed, sensor errors in a simulation and differences between trained models.</p>
 <nav><a class="button" href="Mehmet-Onal-CV.pdf" download>Download CV ↓</a><a href="#projects">Explore projects ↓</a></nav></div>
-<aside>Open to internships<br>in robotics, embedded software and applied AI.</aside></section>
-<section id="projects"><h2>Robotics</h2><div class="grid"><article class="project">
+<aside>Summer 2027<br>Seeking a 30-day internship in testing, robotics or applied AI.</aside></section>
+<section id="projects" aria-labelledby="qa"><h2 id="qa">Software testing</h2>
+<div class="grid"><article class="project">
+<img src="assets/akis-qa.png" alt="Akış QA showing the feed next to the actual response and pagination cursor">
+<div><small>Akış QA &nbsp; / &nbsp; Python · SQLite · Appium</small>
+<h3>HTTP 200, two posts missing</h3>
+<p>Deleting the last visible post made a synthetic feed end too early. A reference model caught all four seeded defects. The suite passed 36 browser checks and one six-step Android emulator scenario.</p>
+<nav><a href="https://github.com/nlmehmet/akis-qa">Code</a><a href="https://github.com/nlmehmet/akis-qa/blob/v0.3.0/docs/BUG-002.md">Bug report</a><a href="https://github.com/nlmehmet/akis-qa/actions/runs/51087409308">Test run</a><a href="https://github.com/nlmehmet/akis-qa/releases/tag/v0.3.0">Release</a></nav></div></article></div></section>
+<section id="robotics"><h2>Robotics</h2><div class="grid"><article class="project">
 <img src="assets/arm.svg" alt="Schematic of the arm showing shoulder, elbow and wrist">
 <div><small>01 &nbsp; / &nbsp; ROS 2 Humble · Gazebo Fortress</small>
 <h3>Six-axis robot arm</h3><p>The eight-second demo turns the base, moves all six joints and returns to zero. The controller reached its goal in a graphical simulation test. Try it without hardware on <code>feature/gazebo-view</code> or connect an STM32 joystick.</p>
-<nav><a href="https://github.com/nlmehmet/ros2-robot-arm/tree/feature/gazebo-view">Code ↗</a> <a href="https://github.com/nlmehmet/ros2-robot-arm/blob/d1c084528e62325de1b73fab0f3fc08b9404b2d4/docs/quickstart.md#gazebo-window">Run demo ↗</a><a href="https://github.com/nlmehmet/ros2-robot-arm/actions/runs/49166679201">Test run ↗</a><a href="https://github.com/nlmehmet/ros2-robot-arm/blob/932a574bdc82758e7ced904b106f06271e31cd51/docs/media/rviz-reference.png">RViz ↗</a></nav></div></article><article class="project">
+<nav><a href="https://github.com/nlmehmet/ros2-robot-arm/tree/feature/gazebo-view">Code</a> <a href="https://github.com/nlmehmet/ros2-robot-arm/blob/d1c084528e62325de1b73fab0f3fc08b9404b2d4/docs/quickstart.md#gazebo-window">Run demo</a><a href="https://github.com/nlmehmet/ros2-robot-arm/actions/runs/49166679201">Test run</a><a href="https://github.com/nlmehmet/ros2-robot-arm/blob/932a574bdc82758e7ced904b106f06271e31cd51/docs/media/rviz-reference.png">RViz</a></nav></div></article><article class="project">
 <img src="assets/aero.svg" alt="Timing diagram of a missing barometer sample">
 <div><small>02 &nbsp; / &nbsp; UAV stand · In progress</small>
 <h3>AEROLAB</h3><p>I compared simulated height and pressure on a vertical stand. Removing one reading doubled the gap to 80 ms. Adding a pressure bias left all 80 pairs intact but shifted the height estimate by 20.8 mm.</p>
-<nav><a href="https://github.com/nlmehmet/uav-ros2-fortress/tree/3879134e8df86b52eade3f209a7c758137164c55">Code ↗</a> <a href="https://github.com/nlmehmet/uav-ros2-fortress/pull/2">Timing study ↗</a><a href="https://github.com/nlmehmet/uav-ros2-fortress/actions/runs/49165354118">Test run ↗</a></nav></div></article><article class="project">
+<nav><a href="https://github.com/nlmehmet/uav-ros2-fortress/tree/3879134e8df86b52eade3f209a7c758137164c55">Code</a> <a href="https://github.com/nlmehmet/uav-ros2-fortress/pull/2">Timing study</a><a href="https://github.com/nlmehmet/uav-ros2-fortress/actions/runs/49165354118">Test run</a></nav></div></article><article class="project">
 <img src="assets/continuous.png" alt="Recorded position, balance and foot motion during 20 simulated steps">
 <div><small>03 &nbsp; / &nbsp; Gazebo · IMU feedback</small>
 <h3>Humanoid locomotion</h3><p>A 20-joint humanoid took 20 alternating steps in each of three trials, covering 1.764–1.770 m per run. The trials demonstrate slow, quasi-static stepping.</p>
-<nav><a href="https://github.com/nlmehmet/humanoid-ros2-humble">Code ↗</a> <a href="https://github.com/nlmehmet/humanoid-ros2-humble/blob/main/docs/release.md">Report ↗</a><a href="https://github.com/nlmehmet/humanoid-ros2-humble/blob/main/evidence/43bce33/summary.txt">Measurements ↗</a></nav></div></article></div></section><section><h2>Control systems</h2><div class="grid"><article class="project">
+<nav><a href="https://github.com/nlmehmet/humanoid-ros2-humble">Code</a> <a href="https://github.com/nlmehmet/humanoid-ros2-humble/blob/main/docs/release.md">Report</a><a href="https://github.com/nlmehmet/humanoid-ros2-humble/blob/main/evidence/43bce33/summary.txt">Measurements</a></nav></div></article></div></section><section><h2>Control systems</h2><div class="grid"><article class="project">
 <img src="assets/lqr_balance.gif" alt="Cart-pole balance under LQR control">
 <div><small>04 &nbsp; / &nbsp; Python · NumPy · SciPy</small>
 <h3>Cart-pole balance</h3><p>I compared PD and LQR controllers on a nonlinear model using RK4 integration. LQR met the balance criterion in 25 of 30 sampled starting conditions.</p>
-<nav><a href="https://github.com/nlmehmet/cartpole-balance-control">Code ↗</a> <a href="https://github.com/nlmehmet/cartpole-balance-control/actions/runs/46373899223">Numerical tests ↗</a></nav></div></article><article class="project">
+<nav><a href="https://github.com/nlmehmet/cartpole-balance-control">Code</a> <a href="https://github.com/nlmehmet/cartpole-balance-control/actions/runs/46373899223">Numerical tests</a></nav></div></article><article class="project">
 <img src="assets/lqr.gif" alt="Replay of simulated cart-pole telemetry">
 <div><small>05 &nbsp; / &nbsp; ROS 2 Jazzy · PID · LQR</small>
 <h3>ROS 2 cart-pole</h3><p>I split simulation and feedback control across ROS 2 nodes. The replay uses 654 recorded state samples from an LQR run.</p>
-<nav><a href="https://github.com/nlmehmet/ros2-cartpole-control">Code ↗</a> <a href="https://github.com/nlmehmet/ros2-cartpole-control/actions/runs/46500367530">Integration test ↗</a></nav></div></article></div></section><section><h2>Applied machine learning</h2><div class="grid"><article class="project">
+<nav><a href="https://github.com/nlmehmet/ros2-cartpole-control">Code</a> <a href="https://github.com/nlmehmet/ros2-cartpole-control/actions/runs/46500367530">Integration test</a></nav></div></article></div></section><section><h2>Applied machine learning</h2><div class="grid"><article class="project">
 <img src="assets/cnn.svg" alt="Test accuracy for seeds 42, 43 and 44 was 81.61%, 81.35% and 81.39%">
 <div><small>06 &nbsp; / &nbsp; PyTorch · CNN</small>
-<h3>CIFAR-10 classifier</h3><p>I trained a convolutional network for 15 epochs per seed and chose checkpoints using validation data. Mean held-out accuracy was 81.45% across three runs.</p>
-<nav><a href="https://github.com/nlmehmet/cnn-image-classifier">Code ↗</a> <a href="https://github.com/nlmehmet/cnn-image-classifier/blob/main/results/three_seed_2026-11-30.json">Study data ↗</a></nav></div></article></div></section><section><h2>Other projects</h2><nav><a href="https://github.com/nlmehmet/uav-search-planner">UAV Search Planner ↗</a> <a href="https://github.com/nlmehmet/pomodoro-ai-pratik">Focus / Flow ↗</a> <a href="https://github.com/nlmehmet/cyperpulse">CyberPulse ↗</a></nav></section>
-<section id="skills"><h2>Technical skills</h2><p>ROS 2 · Gazebo · RViz · URDF/Xacro · STM32 · C++ · Python · NumPy · SciPy · PyTorch · Linux · GitHub Actions</p></section>
-</main><footer>Mehmet Onal <a href="#top">Back to top ↑</a></footer></body></html>
+<h3>CIFAR-10 classifier</h3><p>A convolutional network trained for 15 epochs per seed. Validation accuracy determined which checkpoint to test. Mean held-out accuracy was 81.45% across three runs.</p>
+<nav><a href="https://github.com/nlmehmet/cnn-image-classifier">Code</a> <a href="https://github.com/nlmehmet/cnn-image-classifier/blob/main/results/three_seed_2026-11-30.json">Study data</a></nav></div></article></div></section><section><h2>Other projects</h2><nav><a href="https://github.com/nlmehmet/uav-search-planner">UAV Search Planner</a> <a href="https://github.com/nlmehmet/pomodoro-ai-pratik">Focus / Flow</a> <a href="https://github.com/nlmehmet/cyperpulse">CyberPulse</a></nav></section>
+<section id="skills"><h2>Technical skills</h2><p>Playwright · Appium · SQLite · k6 · Docker · ROS 2 · Gazebo · RViz · URDF/Xacro · STM32 · C++ · Python · NumPy · SciPy · PyTorch · Linux · GitHub Actions</p></section>
+<p>I use AI assistance for code and testing. Each project links to its measurements or test run.</p></main><footer>Mehmet Onal <a href="#top">Back to top ↑</a></footer></body></html>
