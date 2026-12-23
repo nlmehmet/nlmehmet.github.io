@@ -2,7 +2,7 @@ name: Live portfolio acceptance
 on:
   push:
     branches: [main]
-    paths: ['index.html','.github/workflows/live-acceptance.yml']
+    paths: ['index.html','style.css','assets/**','Mehmet-Onal-CV.pdf','.github/workflows/live-acceptance.yml']
   pull_request:
     branches: [main]
     paths: ['.github/workflows/live-acceptance.yml']
@@ -38,7 +38,31 @@ jobs:
                 await page.locator('article.project').last().scrollIntoViewIfNeeded();
                 await page.evaluate(async()=>{await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))});
                 const state=await page.evaluate(()=>({cards:document.querySelectorAll('article.project').length,overflow:document.documentElement.scrollWidth>innerWidth,images:[...document.images].map(i=>({alt:i.alt,width:i.naturalWidth})),anchors:[...document.querySelectorAll('a[href^="#"]')].every(a=>document.getElementById(a.getAttribute('href').slice(1))),cnn:document.body.innerText.includes('81.45%')}));
-                assert.equal(state.cards,6);assert(!state.overflow);assert(state.anchors);assert(state.cnn);assert.equal(state.images.length,6);assert(state.images.every(i=>i.width>0&&i.alt));
+                const projects = [
+                  'akis-qa', 'ros2-robot-arm', 'uav-ros2-fortress', 'humanoid-ros2-humble',
+                  'cartpole-balance-control', 'ros2-cartpole-control', 'cnn-image-classifier'
+                ];
+                assert.equal(state.cards, projects.length);
+                assert.equal(state.images.length, projects.length);
+                for (const project of projects) {
+                  const base = 'https://github.com/nlmehmet/' + project;
+                  const card = page.locator('article.project').filter({
+                    has: page.locator('a[href="' + base + '"], a[href^="' + base + '/"]')
+                  });
+                  assert.equal(await card.count(), 1, project);
+                  assert.equal(await card.locator('img').count(), 1, project);
+                }
+                assert(!state.overflow);
+                assert(state.anchors);
+                assert(state.cnn);
+                assert(state.images.every(i=>i.width>0&&i.alt));
+                const cv = page.locator('a[download][href="Mehmet-Onal-CV.pdf"]');
+                assert.equal(await cv.count(), 1);
+                if (width === 320) {
+                  const pdf = await page.request.get(new URL(await cv.getAttribute('href'), page.url()).href);
+                  assert.equal(pdf.status(), 200);
+                  assert.equal((await pdf.body()).subarray(0,5).toString(), '%PDF-');
+                }
                 await page.keyboard.press('Tab');
                 assert(await page.evaluate(()=>document.activeElement?.tagName==='A'));
                 console.log('LIVE_PORTFOLIO_PASS',width,JSON.stringify(state));
